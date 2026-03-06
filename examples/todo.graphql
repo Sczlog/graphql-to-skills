@@ -1,0 +1,145 @@
+"""
+Todo API - A simple GraphQL API for managing todos
+"""
+
+type Query {
+  """
+  Get all todos
+  """
+  todos(
+    """Filter by completion status"""
+    completed: Boolean
+    """Limit the number of results"""
+    limit: Int
+  ): [Todo!]!
+
+  """
+  Get a single todo by ID
+  """
+  todo(
+    """The ID of the todo"""
+    id: ID!
+  ): Todo
+
+  """
+  Search todos by keyword
+  """
+  searchTodos(
+    """Search keyword"""
+    keyword: String!
+  ): [Todo!]!
+}
+
+type Mutation {
+  """
+  Create a new todo
+  """
+  createTodo(
+    """Input for creating a todo"""
+    input: CreateTodoInput!
+  ): Todo!
+
+  """
+  Update an existing todo
+  """
+  updateTodo(
+    """The ID of the todo to update"""
+    id: ID!
+    """Input for updating a todo"""
+    input: UpdateTodoInput!
+  ): Todo!
+
+  """
+  Delete a todo
+  """
+  deleteTodo(
+    """The ID of the todo to delete"""
+    id: ID!
+  ): Boolean!
+
+  """
+  Toggle todo completion status
+  """
+  toggleTodo(
+    """The ID of the todo to toggle"""
+    id: ID!
+  ): Todo!
+}
+
+"""
+A todo item
+"""
+type Todo {
+  """Unique identifier"""
+  id: ID!
+  """Todo title"""
+  title: String!
+  """Todo description"""
+  description: String
+  """Whether the todo is completed"""
+  completed: Boolean!
+  """Priority level"""
+  priority: Priority!
+  """Creation timestamp"""
+  createdAt: String!
+  """Last update timestamp"""
+  updatedAt: String!
+  """Associated tags"""
+  tags: [Tag!]!
+}
+
+"""
+A tag for categorizing todos
+"""
+type Tag {
+  """Unique identifier"""
+  id: ID!
+  """Tag name"""
+  name: String!
+  """Tag color"""
+  color: String!
+}
+
+"""
+Input for creating a todo
+"""
+input CreateTodoInput {
+  """Todo title"""
+  title: String!
+  """Todo description"""
+  description: String
+  """Priority level"""
+  priority: Priority = MEDIUM
+  """Associated tag IDs"""
+  tagIds: [ID!]
+}
+
+"""
+Input for updating a todo
+"""
+input UpdateTodoInput {
+  """Todo title"""
+  title: String
+  """Todo description"""
+  description: String
+  """Whether the todo is completed"""
+  completed: Boolean
+  """Priority level"""
+  priority: Priority
+  """Associated tag IDs"""
+  tagIds: [ID!]
+}
+
+"""
+Priority levels for todos
+"""
+enum Priority {
+  """Low priority"""
+  LOW
+  """Medium priority"""
+  MEDIUM
+  """High priority"""
+  HIGH
+  """Urgent priority"""
+  URGENT
+}
